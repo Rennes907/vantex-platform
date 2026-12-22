@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}VANTEX{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+<header><a class="logo" href="/">VANTEX <small>TRADE • COMPETE • LEARN</small></a><nav>{% if user %}<a href="/dashboard">Dashboard</a>{% if user.is_admin %}<a href="/admin">Admin</a>{% endif %}<form method="post" action="/logout" class="inline"><button class="linkbtn">Log out</button></form>{% else %}<a href="/login">Log in</a><a class="navbtn" href="/register">Create account</a>{% endif %}</nav></header>
+<main>{% for msg in get_flashed_messages() %}<div class="flash">{{ msg }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>VANTEX prototype · Demo credits only · No real-money deposits, withdrawals, wagers or live trading.</footer></body></html>
